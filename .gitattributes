@@ -1,0 +1,10 @@
+# LTspice simulation files
+*.asc linguist-detectable=false
+*.asy linguist-detectable=false
+*.lib linguist-detectable=false
+
+# Engineering documentation
+*.csv linguist-documentation=true
+*.log linguist-detectable=false
+*.txt linguist-documentation=true
+*.md linguist-documentation=true
