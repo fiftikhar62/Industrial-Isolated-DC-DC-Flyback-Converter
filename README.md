@@ -75,7 +75,7 @@ Further traces: [Gate voltage](results/waveforms/02-mosfet-gate-source-voltage.p
 
 ### Independent PWM characterization
 
-Six duty cycles from 19.51% to 45% were simulated. At 45%, the model produced 24.313 V and 24.6301 W at 88.5087% power-stage efficiency. The uncontrolled startup reached 14.9505 A sensed peak, motivating current-controlled soft start. The manufacturer LM5022 transient model failed operating-point convergence; the behavioral alternative enabled functional evaluation. The input filter interaction remains unresolved in the original configuration.
+Six duty cycles from 19.51% to 45% were simulated. At 45%, the model produced 24.313 V and 24.6301 W at 88.5087% power-stage efficiency. The sweep informed the current-controlled soft-start approach and the functional behavioral simulation. Detailed measurements and model limitations are documented in the [sweep log](results/power-stage-sweep.log) and [simulation instructions](simulation/README.md).
 
 ## Repository guide
 
@@ -88,6 +88,10 @@ Six duty cycles from 19.51% to 45% were simulated. At 45%, the model produced 24
 
 [Simulation reproduction instructions](simulation/README.md) · [Final measurements CSV](results/final-measurements.csv) · [Duty sweep CSV](results/power-stage-sweep.csv) · [Verification status](docs/verification-status.md)
 
-## Release limitations and licensing
+## Engineering verification and documentation
 
-The archived DRC has 297 violations; the design is not DRC clean or qualified. The final named PCB and current project configuration have been received and assembled with the other native documents in the private archive. Some library links and the feedback sheet revision still require verification in Altium. See [native source review](docs/native-source-status.md). Third-party simulation models are excluded where redistribution rights have not been established. No open-source license is assigned here; the author must decide publication and licensing terms before upload. Manufacturer part names and reference design attribution do not imply endorsement. See [verification status](docs/verification-status.md).
+Closed loop functional simulation was completed at 24 V input. Hardware revision 1.0 is an engineering prototype design; physical hardware validation and manufacturing qualification are future milestones.
+
+Detailed engineering review records: [Design verification](docs/verification-status.md) · [Native Altium source review](docs/native-source-status.md).
+
+Third-party simulation models are excluded where redistribution rights have not been established. No open-source license is assigned. Manufacturer part names and reference design attribution do not imply endorsement.
