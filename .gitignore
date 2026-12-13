@@ -1,0 +1,30 @@
+# LTspice generated files
+*.raw
+*.net
+*.fft
+*.log
+
+# Altium temporary and backup files
+History/
+__Previews/
+*.PrjPcbStructure
+*.SchDocPreview
+*.PcbDocPreview
+*.bak
+*.tmp
+
+# Preserve engineering measurement logs
+!results/**/*.log
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary directories
+temp/
+cache/
