@@ -1,10 +1,24 @@
 # ISO24W | Industrial Isolated DC/DC Flyback Converter
 
-![Original PCB render](media/pcb-render.png)
+![ISO24W Industrial Isolated Flyback Converter](media/PCB.png)
 
-A compact 24 W isolated flyback converter design developed in Altium Designer, with LTspice power-stage characterization and functional isolated voltage regulation. Based on TI PMP11047, modified for the project requirements. Hardware design revision 1.0; simulation revision 2 (fully wired). Engineering portfolio project, not a production release.
+A compact 24 W isolated flyback converter developed in Altium Designer, featuring LTspice power-stage characterization and functional isolated voltage regulation. Based on TI PMP11047 and modified for the project requirements.
 
-[PCB animation (Full HD MP4)](media/pcb-animation.mp4) · [Electrical schematic](docs/schematic.pdf) · [Fabrication drawing](docs/fabrication.pdf) · [Assembly drawing](docs/assembly.pdf)
+**Hardware Revision:** 1.0  
+**Simulation Revision:** 2  
+**Development Status:** Engineering prototype design and functional simulation.
+
+[Electrical Schematic](docs/schematic.pdf) · [Fabrication Drawing](docs/fabrication.pdf) · [Assembly Drawing](docs/assembly.pdf)
+
+## 3D PCB Visualization and Animation
+
+Professional Full HD visualization rendered in Blender, showcasing realistic component materials, detailed component placement, compact PCB layout and mechanical integration.
+
+[▶ Watch the Full HD PCB Animation](media/pcb-animation.mp4)
+
+
+https://github.com/user-attachments/assets/8eae6e74-eadc-4a9c-9e23-4c9eedf3816e
+
 
 ## Design specifications
 
@@ -30,6 +44,8 @@ The primary LC filter feeds a peak current mode switching stage with a MOSFET, T
 ## LTspice functional simulation
 
 ![Full wired simulation schematic](media/ltspice-wired-schematic.png)
+
+
 
 The final fully wired circuit was run on 13 December 2026 using LTspice 24.0.12, Alternate solver and Gear integration at 27 °C. Input 24 V, load 24 Ω, 40 ms transient; steady-state measurements over 35–40 ms.
 
