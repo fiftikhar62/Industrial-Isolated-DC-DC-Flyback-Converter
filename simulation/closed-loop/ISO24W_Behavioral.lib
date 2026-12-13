@@ -1,0 +1,48 @@
+* ISO24W functional controller and feedback models; NOT vendor models.
+* Fixed 130.04 kHz. Current comparator and asynchronous reset latch.
+.subckt LM5022_BEHAV VIN RT UVLO SS COMP FB VCC GND CS OUT
+BREG REG GND V=7*limit((V(VIN,GND)-5)/1,0,1)
+RREG REG VCC 1
+BREF REF5 GND V=5*limit(V(VCC,GND)/7,0,1)
+RPULL REF5 COMP 5k
+RRT RT GND 1Meg
+* UVLO comparator and 20uA positive hysteresis injection (TI nominal).
+* Switch state is retained between thresholds; small 2mV band aids numerical convergence.
+VUVREF UVREF GND 1
+SUV UVREF UVSTATE UVLO GND ISO_UVSW
+.model ISO_UVSW SW(Ron=1 Roff=1G Vt=1.249 Vh=1m)
+RUVSTATE UVSTATE GND 1k
+BUVH GND UVLO I=20u*limit(V(UVSTATE,GND),0,1)
+BEN EN GND V=if(V(UVSTATE,GND)>0.5,if(V(VCC,GND)>5,1,0),0)
+BSS GND SS I=10u*V(EN,GND)*limit((5-V(SS,GND))/0.1,0,1)
+RSS SS GND 100Meg
+BSSRESET SS GND I=V(SS,GND)*(1-V(EN,GND))/1000
+VCLK CLK GND PULSE(0 1 200.1u 5n 5n 50n 7.69u)
+VRAMP RAMP GND PULSE(0 1 200u 7.67u 20n 0 7.69u)
+BTH TH GND V=limit((min(V(COMP,GND),V(SS,GND)+0.15)-1.4)/3,0,0.5)
+* 100ns leading-edge blanking after clock, 85% maximum duty.
+BRESET RESET GND V=if(V(EN,GND)<0.5,1,if(V(RAMP,GND)>0.85,1,if(V(RAMP,GND)<0.026,0,if(V(CS,GND)+0.11*V(RAMP,GND)>V(TH,GND),1,0))))
+VHI HI GND 1
+* DFLOP pins: D, unused, CLK, preset, clear, Qbar, Q, reference.
+ALATCH HI GND CLK GND RESET GND Q GND DFLOP Vhigh=1 Vlow=0 Td=5n
+BDRV DRV GND V=V(VCC,GND)*V(Q,GND)*V(EN,GND)
+RDRV DRV OUT 1
+.ends LM5022_BEHAV
+* TL431 approximate shunt transfer; cathode compliance and current limit.
+.subckt ISO_TL431 K REF A
+BKA K A I=limit(1*(V(REF,A)-2.495),0,0.1)*limit((V(K,A)-2)/0.5,0,1)
+RKA K A 100Meg
+.ends ISO_TL431
+* VOS617A approximate LED + phototransistor, nominal CTR assumption 1.3.
+.subckt ISO_VOS617 A K C E
+VSENSE A LEDA 0
+DLED LEDA K ISO_LED
+.model ISO_LED D(IS=1e-14 N=1.8 RS=5 CJO=20p)
+* first-order optical response: 1 us assumed, not vendor fitted
+BPHOTO E PHOTO I=1.3*max(I(VSENSE),0)
+RPHOTO PHOTO E 1k
+CPHOTO PHOTO E 1n
+BOUT C E I=limit(V(PHOTO,E)/1k,0,0.05)*limit(V(C,E)/0.2,0,1)
+RCE C E 100Meg
+.ends ISO_VOS617
+.model ISO_BAS316 D(IS=2n N=1.7 RS=0.8 CJO=2p TT=4n BV=100 IBV=1u)

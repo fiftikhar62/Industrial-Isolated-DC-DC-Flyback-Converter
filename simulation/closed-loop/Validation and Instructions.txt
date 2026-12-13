@@ -1,0 +1,12 @@
+ISO24W full wired closed loop R2 – static connectivity report
+Reference: 07 Input Filter Isolation.asc (successful user LTspice run).
+PASS: All 32 original graphical component instances retain values and connectivity (R3 terminals reversed, electrically symmetric).
+PASS: All 14 formerly directive-based instances match intended node connections, including ordered optocoupler, TL431 and diode pins; passive terminal swaps are electrically equivalent.
+PASS: Exactly one C13 (1n) and one R11 (1G) coupling network. The supplied 09 source also contained one pair; the screenshot appeared duplicated. The revised file relocates the single pair.
+PASS: No isolated component pins in the static geometry check using standard symbol pin offsets and supplied custom symbol definitions.
+PASS: Controller and transformer libraries and symbols byte-identical to reference package.
+PASS: Same 24 V input, 24 ohm load, 40 ms transient, automatic measurements and 0.02 ohm input filter bypass.
+Layout: timing resistor repositioned, soft-start capacitor lowered, selected label windows adjusted, feedback startup diode origins aligned with standard diode pin positions, section headings added. Direct feedback wires retained.
+LIMIT: Static geometry reconstruction is not an LTspice-generated netlist. Standard symbol offsets are inferred from the reference schematic; visual appearance and simulator netlist require checking in LTspice. No LTspice executable is available here, and encrypted transformer model precludes independent simulator verification. No new output result is claimed.
+Target comparison from prior user log: VAVG 24.2054 V; POUT 24.4126 W; VRIPPLE 18.7856 mV; VDSPK 63.6094 V; EFF 88.0887%. Behavioral models and diagnostic input filter bypass retained; not hardware validation.
+Instructions: extract all files in a new folder. Open 10 Full Wired Closed Loop R2.asc, use Zoom to Fit, run once, Ctrl+L. Compare automatic measurements with reference. Original Altium design unchanged.

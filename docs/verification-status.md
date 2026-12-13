@@ -1,0 +1,5 @@
+# Design review and release status
+
+Hardware revision 1.0 is a preliminary design, not fabricated or experimentally tested. The archived Altium DRC dated 12 December 2026 reports 297 violations: 203 silkscreen-to-mask, 6 silkscreen-to-silkscreen, 24 board clearance, 56 room constraints, 5 acute angles and 3 unconnected free pads. It reports zero short circuits, unrouted nets, track-width violations and violations of the configured 4 mm primary-to-secondary rule. These are CAD rule results, not an insulation safety certification. ERC contains off-grid warnings. Raw reports are retained in the private archive. Manufacturing release remains pending.
+
+Next validation: resolve DRC findings and review ERC; verify the physical input filter, transformer saturation, thermal limits, EMI and insulation; test the full 24–48 V input range and load transients; verify the real controller and feedback loop; fabricate and bench test a prototype. Do not equate simulation power-stage efficiency with measured complete-converter efficiency.

@@ -1,0 +1,20 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -64 -64 64 64
+LINE Normal 0 -96 0 -64
+LINE Normal 0 64 0 96
+LINE Normal 64 0 96 0
+WINDOW 0 -64 -64 Right 2
+WINDOW 3 -64 64 Right 2
+SYMATTR Prefix X
+SYMATTR Value ISO_TL431
+SYMATTR ModelFile ISO24W_Behavioral.lib
+PIN 0 -96 TOP 8
+PINATTR PinName K
+PINATTR SpiceOrder 1
+PIN 96 0 RIGHT 8
+PINATTR PinName REF
+PINATTR SpiceOrder 2
+PIN 0 96 BOTTOM 8
+PINATTR PinName A
+PINATTR SpiceOrder 3
